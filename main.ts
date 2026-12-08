@@ -9,8 +9,10 @@ const out = process.env.OUTPUT_DIR
   : "/output/entry.txt";
 
 // Gate guard: the sealed scorer accepts 1-200 UTF-8 characters.
+// Also reject newlines: the brief asks for a single line, and a stray
+// line break would read as two entries to the pairwise judge.
 const chars = [...line].length;
-if (chars < 1 || chars > 200 || line.trim().length === 0) {
+if (chars < 1 || chars > 200 || line.trim().length === 0 || /[\r\n]/.test(line)) {
   throw new Error(`entry line outside gate: ${chars} chars`);
 }
 
